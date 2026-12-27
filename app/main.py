@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from app.guardrails.rate_limit import RateLimitMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.routes.auth import router as auth_router
@@ -37,6 +38,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+app.add_middleware(RateLimitMiddleware)
 
 app.include_router(auth_router)
 app.include_router(eval_router)
