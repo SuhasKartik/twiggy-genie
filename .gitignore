@@ -1,0 +1,41 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Dataset - pending redistribution permission
+data/
+
+# Logs
+*.log
+
+# Raw evaluation records
+/evals/results/

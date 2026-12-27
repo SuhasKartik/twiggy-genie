@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ea580c">
+    <title>Twiggy Genie | Your AI Food Companion</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">T</div>
+        <div>
+            <h1>twiggy<span>genie</span></h1>
+            <small>YOUR AI FOOD COMPANION</small>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <span class="online">● MCP Connected</span>
+        <button id="logoutBtn" class="secondary hidden">
+            Logout
+        </button>
+    </div>
+</header>
+
+<section id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">SMART FOOD ORDERING</span>
+
+        <h2>Good food.<br>Just a conversation away.</h2>
+
+        <p>Tell Genie what you're craving.
+            We'll find food that fits your preferences,
+            budget and dietary restrictions.</p>
+
+        <form id="demoForm">
+
+            <h3>Try Twiggy Genie</h3>
+
+            <label for="city">Your city</label>
+
+            <select id="city">
+                <option>Bengaluru</option>
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Hyderabad</option>
+                <option>Chennai</option>
+                <option>Pune</option>
+            </select>
+
+            <label for="diet">Dietary preference</label>
+
+            <select id="diet">
+                <option value="veg">Vegetarian</option>
+                <option value="nonveg">Non-vegetarian</option>
+                <option value="jain">Jain</option>
+                <option value="eggetarian">Eggetarian</option>
+            </select>
+
+            <label for="budget">Budget (₹)</label>
+
+            <input id="budget" type="number"
+                   min="1" max="100000" value="500" required>
+
+            <label>Allergens to avoid</label>
+
+            <div class="allergen-grid">
+                <label><input type="checkbox" value="peanut"> Peanut</label>
+                <label><input type="checkbox" value="dairy"> Dairy</label>
+                <label><input type="checkbox" value="egg"> Egg</label>
+                <label><input type="checkbox" value="gluten"> Gluten</label>
+                <label><input type="checkbox" value="soy"> Soy</label>
+                <label><input type="checkbox" value="shellfish"> Shellfish</label>
+                <label><input type="checkbox" value="tree_nut"> Tree nuts</label>
+            </div>
+
+            <button class="primary full" type="submit">
+                Start ordering →
+            </button>
+
+        </form>
+
+        <details class="account-panel">
+            <summary>Sign in or create an account</summary>
+
+            <form id="accountForm">
+
+                <label for="accountMode">Account action</label>
+
+                <select id="accountMode">
+                    <option value="login">Sign in</option>
+                    <option value="signup">Create account</option>
+                </select>
+
+                <input id="accountName"
+                       placeholder="Your name (signup)">
+
+                <input id="email" type="email"
+                       placeholder="Email address" required>
+
+                <input id="password" type="password"
+                       placeholder="Password" required>
+
+                <input id="address"
+                       placeholder="Delivery address (signup)">
+
+                <button class="primary full" type="submit">
+                    Continue
+                </button>
+
+            </form>
+        </details>
+
+        <p id="authError" class="error"></p>
+
+        <small>Demo platform · No real payments or deliveries</small>
+
+    </div>
+</section>
+
+<main id="workspace" class="workspace hidden">
+
+    <aside class="sidebar">
+
+        <button id="newChatBtn" class="primary full">
+            + New conversation
+        </button>
+
+        <div class="section-label">YOUR PROFILE</div>
+
+        <div id="profileInfo" class="profile-info"></div>
+
+        <div class="section-label">QUICK ACTIONS</div>
+
+        <button class="quick-action" data-prompt="Show my cart">
+            View my cart
+        </button>
+
+        <button class="quick-action" data-prompt="Checkout">
+            Review order
+        </button>
+
+        <button class="quick-action"
+                data-prompt="Track my latest order">
+            Track order
+        </button>
+
+        <div class="sidebar-bottom">
+            <span class="section-label">POWERED BY</span>
+            <p>OpenAI · MCP · Neon</p>
+            <a href="/docs" target="_blank" rel="noopener">
+                API documentation ↗
+            </a>
+        </div>
+
+    </aside>
+
+    <section class="chat-panel">
+
+        <div class="chat-header">
+            <div>
+                <h2>Genie Assistant</h2>
+                <small>AI-powered food discovery and ordering</small>
+            </div>
+            <span class="live-label">● Live</span>
+        </div>
+
+        <div id="messages" class="messages"
+             role="log" aria-live="polite">
+
+            <div id="welcome" class="welcome">
+
+                <div class="welcome-icon">✦</div>
+
+                <h2>What are you craving today?</h2>
+
+                <p>Discover food, manage your cart and
+                    place simulated orders with Genie.</p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion"
+                            data-prompt="Find spicy vegetarian food under Rs 300 without peanuts within 30 minutes.">
+                        🌶️
+                        <strong>Something spicy</strong>
+                        <small>Vegetarian, under ₹300</small>
+                    </button>
+
+                    <button class="suggestion"
+                            data-prompt="Find affordable Jain food near me.">
+                        🥗
+                        <strong>Jain-friendly meals</strong>
+                        <small>Discover suitable dishes</small>
+                    </button>
+
+                    <button class="suggestion"
+                            data-prompt="Find the cheapest dishes available within 25 minutes.">
+                        ⚡
+                        <strong>Quick and affordable</strong>
+                        <small>Ready within 25 minutes</small>
+                    </button>
+
+                    <button class="suggestion"
+                            data-prompt="Recommend highly rated food within my budget.">
+                        ⭐
+                        <strong>Top-rated food</strong>
+                        <small>Personalized recommendations</small>
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div id="activity" class="activity hidden"></div>
+
+        <div class="composer">
+
+            <form id="chatForm">
+
+                <textarea id="messageInput"
+                          placeholder="Tell Genie what you're craving..."
+                          rows="2"
+                          maxlength="4000"
+                          required></textarea>
+
+                <button id="sendBtn" class="primary"
+                        type="submit">Send ↑</button>
+
+            </form>
+
+            <small>Genie uses catalogue allergen information.
+                Delivery times are simulated estimates.</small>
+
+        </div>
+
+    </section>
+
+    <aside class="cart-panel">
+
+        <div class="cart-header">
+            <h2>Your cart</h2>
+            <span id="cartCount" class="count">0</span>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-summary">
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0.00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong id="deliveryFee">₹0.00</strong>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <strong id="cartTotal">₹0.00</strong>
+            </div>
+
+            <div class="budget-track">
+                <div id="budgetFill"></div>
+            </div>
+
+            <p id="budgetText" class="budget-text"></p>
+
+            <button id="checkoutBtn" class="primary full"
+                    disabled>
+                Review & checkout →
+            </button>
+
+            <button id="confirmBtn"
+                    class="confirm full hidden">
+                Confirm simulated order
+            </button>
+
+            <button id="extraConfirmBtn"
+                    class="confirm full hidden">
+                Confirm high-value order
+            </button>
+
+            <small class="disclaimer">
+                No order is placed without your approval.
+            </small>
+
+        </div>
+
+        <div id="orderPanel" class="order-panel hidden">
+
+            <h3>Latest order</h3>
+
+            <p id="orderStatus"></p>
+
+            <small id="orderId"></small>
+
+            <button id="trackBtn" class="secondary full">
+                Refresh status
+            </button>
+
+            <button id="cancelBtn" class="secondary full">
+                Cancel order
+            </button>
+
+        </div>
+
+    </aside>
+
+</main>
+
+</body>
+</html>
