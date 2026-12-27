@@ -235,3 +235,28 @@ Run targeted regression:
 ## Author
 
 G Suhas Kartik
+
+## Live Deployment
+
+- Web application: https://twiggy-genie-dn1k.onrender.com
+- API documentation: https://twiggy-genie-dn1k.onrender.com/docs
+- Health endpoint: https://twiggy-genie-dn1k.onrender.com/api/health
+- MCP endpoint: https://twiggy-genie-dn1k.onrender.com/mcp
+- Evaluation authentication: POST /api/eval/token
+
+### Remote MCP Verification
+
+Verified using the official Python MCP SDK:
+
+- Unauthenticated requests rejected with HTTP 401
+- Remote evaluation token generation successful
+- Remote MCP session initialization successful
+- All eight mandatory tools discovered
+- Authenticated view_cart invocation successful
+
+### Hosting
+
+Render Free web service with Neon PostgreSQL.
+
+Basic process-local API rate limiting is enabled.
+The free instance may experience cold starts after inactivity.
